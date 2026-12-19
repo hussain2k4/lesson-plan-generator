@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson Plan Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Lesson Plan Generator</h1>
+    <p class="subtitle">Create a structured lesson plan in seconds</p>
+
+    <form id="lessonForm">
+      <label for="subject">Subject</label>
+      <input type="text" id="subject" placeholder="e.g. Science" required>
+
+      <label for="grade">Grade / Class</label>
+      <input type="text" id="grade" placeholder="e.g. Class 8" required>
+
+      <label for="topic">Topic</label>
+      <input type="text" id="topic" placeholder="e.g. Photosynthesis" required>
+
+      <label for="duration">Duration (minutes)</label>
+      <input type="number" id="duration" value="40" min="10" max="180" required>
+
+      <label for="language">Language</label>
+      <select id="language">
+        <option value="English">English</option>
+        <option value="Bangla">বাংলা (Bangla)</option>
+      </select>
+
+      <label for="objective">Learning Objective (optional)</label>
+      <textarea id="objective" rows="3" placeholder="What should students learn?"></textarea>
+
+      <button type="submit" id="generateBtn">Generate Lesson Plan</button>
+    </form>
+
+    <section id="result" class="hidden">
+      <h2>Your Lesson Plan</h2>
+      <p class="hint">✏️ You can click inside the text below and edit anything before downloading.</p>
+      <div id="output" contenteditable="true" spellcheck="true"></div>      <div class="actions">
+        <button id="copyBtn" type="button">Copy</button>
+        <button id="pdfBtn" type="button">Download PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
