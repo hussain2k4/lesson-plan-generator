@@ -6,6 +6,7 @@ const path = require("path");
 const app = express();
 const PORT = process.env.PORT || 3000;
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+const API_KEY = (process.env.GEMINI_API_KEY || "").trim().replace(/^["']|["']$/g, "");
 
 app.use(cors());
 app.use(express.json());
@@ -51,8 +52,7 @@ app.post("/api/generate", async (req, res) => {
             {
                 method: "POST",
                 headers: {
-                    "Authorization": `Bearer ${process.env.GEMINI_API_KEY}`,
-                    "Content-Type": "application/json",
+          "Authorization": `Bearer ${API_KEY}`,                    "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
                     model: MODEL,
@@ -92,4 +92,5 @@ app.post("/api/generate", async (req, res) => {
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
     console.log(`Using model: ${MODEL}`);
+    console.log(API_KEY ? `API key loaded (length: ${API_KEY.length})` : "API key is MISSING");
 });
