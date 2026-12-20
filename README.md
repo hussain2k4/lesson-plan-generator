@@ -1,5 +1,9 @@
 # Lesson Plan Generator
 
+**Live demo:** https://lesson-plan-generator-zlxt.onrender.com
+
+> Note: The app runs on a free hosting plan, so the first load after inactivity may take up to a minute.
+
 An AI-powered web app that helps teachers create structured lesson plans in seconds, in **English or Bangla**. Teachers can edit the generated plan and download it as a PDF.
 
 ![App screenshot](screenshots/app.png)
@@ -64,4 +68,4 @@ server/    Express server and AI integration
 
 ## Author
 
-Built by Emam Hussain, Educational Technology and Engineering student.
+Built by Emam Hussain, Educational Technology and Engineering student. University of Frontier Technology, Bangladesh
