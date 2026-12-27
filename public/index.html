@@ -32,17 +32,37 @@
 
       <label for="objective">Learning Objective (optional)</label>
       <textarea id="objective" rows="3" placeholder="What should students learn?"></textarea>
-
+      <label>Bloom's Taxonomy (optional)</label>
+    <div class="bloom">
+      <label><input type="checkbox" name="bloom" value="Remember"> Remember</label>
+      <label><input type="checkbox" name="bloom" value="Understand"> Understand</label>
+      <label><input type="checkbox" name="bloom" value="Apply"> Apply</label>
+      <label><input type="checkbox" name="bloom" value="Analyze"> Analyze</label>
+      <label><input type="checkbox" name="bloom" value="Evaluate"> Evaluate</label>
+      <label><input type="checkbox" name="bloom" value="Create"> Create</label>
+    </div>
       <button type="submit" id="generateBtn">Generate Lesson Plan</button>
     </form>
 
     <section id="result" class="hidden">
       <h2>Your Lesson Plan</h2>
       <p class="hint">✏️ You can click inside the text below and edit anything before downloading.</p>
-      <div id="output" contenteditable="true" spellcheck="true"></div>      <div class="actions">
+      <div id="output" contenteditable="true" spellcheck="true"></div>
+                  <div class="actions">
+        <button id="quizBtn" type="button">Create Quiz</button>
+      </div>
+      <div id="quizOutput" class="hidden" contenteditable="true" style="white-space: pre-wrap;"></div>
+
+      <div class="actions">
+        <button id="worksheetBtn" type="button">Create Worksheet</button>
+      </div>
+      <div id="worksheetOutput" class="hidden" contenteditable="true" style="white-space: pre-wrap;"></div>
+
+      <div class="actions bottom-actions">
         <button id="copyBtn" type="button">Copy</button>
         <button id="pdfBtn" type="button">Download PDF</button>
       </div>
+    </section>
     </section>
   </main>
 

@@ -158,3 +158,67 @@ select {
     line-height: 1.7;
     }
 }
+#quizOutput,
+#worksheetOutput {
+margin: 16px 0;
+padding: 16px;
+background: #f9fafb;
+border: 1px dashed #c7d2fe;
+border-radius: 8px;
+}
+
+#quizOutput.hidden,
+#worksheetOutput.hidden {
+display: none;
+}
+
+@media print {
+    #quizOutput,
+    #worksheetOutput {
+    break-before: page;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: #ffffff;
+    font-size: 12pt;
+    }
+}
+.actions {
+    flex-wrap: wrap;
+}
+
+#copyBtn,
+#pdfBtn {
+background: #ffffff;
+color: #4f46e5;
+border: 1px solid #4f46e5;
+}
+
+#copyBtn:hover,
+#pdfBtn:hover {
+background: #eef2ff;
+}
+.actions {
+    margin-top: 16px;
+}
+
+.bottom-actions {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+.bloom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+.bloom label {
+    margin: 0;
+    font-weight: 400;
+}
+
+.bloom input {
+    width: auto;
+    margin-right: 6px;
+}
