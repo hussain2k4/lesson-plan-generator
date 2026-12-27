@@ -1,0 +1,51 @@
+.modes { display: flex; gap: 8px; margin-bottom: 20px; }
+.back.hidden { display: none; }
+#stage { margin-top: 16px; }
+
+.class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
+.chapter-list { display: grid; gap: 10px; }
+
+#stage .class-card, #stage .book-card, #stage .chapter-item, .back {
+background: #ffffff;
+color: #0f172a;
+border: 1px solid #cbd5e1;
+border-radius: 12px;
+cursor: pointer;
+transition: transform .2s, box-shadow .2s;
+}
+#stage .class-card { padding: 22px 8px; font-size: 1.05rem; font-weight: 700; }
+#stage .class-card small { display: block; font-weight: 400; color: #64748b; }
+#stage button.class-card:disabled { opacity: .5; cursor: not-allowed; }
+#stage .class-card:not(:disabled):hover, #stage .book-card:hover, #stage .chapter-item:hover {
+transform: translateY(-3px);
+box-shadow: 0 8px 18px rgba(15, 23, 42, .12);
+border-color: #15803d;
+}
+
+#stage .book-card { padding: 10px; }
+.cover {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff;
+    border-radius: 6px 10px 10px 6px;
+    border-left: 8px solid rgba(0, 0, 0, .25);
+    overflow: hidden;
+}
+.cover strong { font-size: 1.3rem; }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.book-name { display: block; margin-top: 10px; font-weight: 600; }
+
+#stage .chapter-item { display: flex; align-items: center; gap: 14px; padding: 14px; text-align: left; }
+.chapter-item b { background: #dcfce7; color: #15803d; border-radius: 8px; padding: 6px 12px; }
+
+.outcome-item { display: flex; gap: 10px; padding: 14px; margin: 0 0 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-weight: 400; cursor: pointer; }
+.outcome-item:has(input:checked) { border-color: #15803d; background: #f0fdf4; }
+
+input.need, select.need { border: 2px solid #f59e0b !important; background: #fffbeb; }
+@media print { .modes { display: none; } }

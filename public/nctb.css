@@ -1,4 +1,0 @@
-.modes { display: flex; gap: 8px; margin-bottom: 20px; }
-.outcome-item { display: flex; gap: 8px; margin: 10px 0; font-weight: 400; }
-input.need, select.need { border: 2px solid #f59e0b !important; background: #fffbeb; }
-@media print { .modes { display: none; } }
