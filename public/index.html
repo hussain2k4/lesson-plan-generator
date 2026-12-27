@@ -8,6 +8,7 @@
 </head>
 <body>
   <main class="container">
+  <p><a href="dashboard.html">My Dashboard</a></p>
     <h1>Lesson Plan Generator</h1>
     <p class="subtitle">Create a structured lesson plan in seconds</p>
 
@@ -61,11 +62,15 @@
       <div class="actions bottom-actions">
         <button id="copyBtn" type="button">Copy</button>
         <button id="pdfBtn" type="button">Download PDF</button>
+        <button id="saveBtn" type="button">Save</button>
       </div>
     </section>
     </section>
   </main>
 
   <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabaseClient.js"></script>
+<script src="save.js"></script>
 </body>
 </html>

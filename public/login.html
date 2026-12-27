@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Smart Lesson Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth { max-width: 420px; }
+    .slider { overflow: hidden; }
+    .track { display: flex; width: 200%; transition: transform .5s ease; }
+    .track.register { transform: translateX(-50%); }
+    .track form { width: 50%; padding: 4px; }
+    .track button[type="submit"] { width: 100%; margin-top: 24px; }
+    .switch { margin-top: 16px; text-align: center; }
+    .switch a { color: #4f46e5; cursor: pointer; font-weight: 600; }
+    #message { margin-top: 12px; text-align: center; color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <main class="container auth">
+    <h1>Smart Lesson Planner</h1>
+    <div class="slider">
+      <div class="track" id="track">
+        <form id="loginForm">
+          <h2>Login</h2>
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" required>
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required>
+          <button type="submit">Login</button>
+          <p class="switch">New here? <a href="#" id="toRegister">Register</a></p>
+        </form>
+        <form id="registerForm" inert>
+          <h2>Register</h2>
+          <label for="name">Name</label>
+          <input type="text" id="name" required>
+          <label for="email">Email</label>
+          <input type="email" id="email" required>
+          <label for="password">Password</label>
+          <input type="password" id="password" minlength="6" required>
+          <label for="confirm">Confirm Password</label>
+          <input type="password" id="confirm" minlength="6" required>
+          <button type="submit">Create Account</button>
+          <p class="switch">Have an account? <a href="#" id="toLogin">Login</a></p>
+        </form>
+      </div>
+    </div>
+    <p id="message"></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabaseClient.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
