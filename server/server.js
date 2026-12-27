@@ -12,7 +12,7 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "..", "public")));
 
-function buildPrompt({ subject, grade, topic, duration, objective, language, bloom }) {
+function buildPrompt({ subject, grade, topic, duration, objective, language, bloom, outcome }) {
     return `You are an expert teacher and curriculum designer.
     Create a detailed lesson plan using these details:
 
@@ -21,6 +21,7 @@ function buildPrompt({ subject, grade, topic, duration, objective, language, blo
     - Topic: ${topic}
     - Duration: ${duration} minutes
     - Learning objective: ${objective || "Decide an appropriate objective"}
+    - NCTB learning outcome given by the teacher: ${outcome || "Not provided"}. If provided, align the objectives, activities and assessment with it. Do not invent curriculum codes or page references.
     - Bloom's Taxonomy levels: ${bloom?.length ? bloom.join(", ") + ". Label each objective and assessment question with its level." : "Choose suitable levels"}
 
     Use exactly these sections with clear headings:
@@ -30,7 +31,7 @@ function buildPrompt({ subject, grade, topic, duration, objective, language, blo
     4. Main Activity (step-by-step, with minutes)
     5. Assessment (3 questions)
     6. Homework
-
+    ${outcome ? "Add a final section titled NCTB Outcome Alignment (translate the title if needed). Repeat the teacher's outcome, then list which activity and which assessment question address it. State honestly if any part is not covered." : ""}
     Make sure the total time matches ${duration} minutes.
     Write in plain text, no markdown symbols.
     Write the ENTIRE lesson plan, including all headings, in ${language || "English"}.
@@ -39,54 +40,19 @@ function buildPrompt({ subject, grade, topic, duration, objective, language, blo
 }
 
 app.post("/api/generate", async (req, res) => {
-    const { subject, grade, topic, duration, objective, language, bloom } = req.body;
+    const { subject, grade, topic, duration, objective, language, bloom, outcome } = req.body;
 
     if (!subject || !grade || !topic || !duration) {
         return res.status(400).json({ error: "Missing required fields" });
     }
 
-    const prompt = buildPrompt({ subject, grade, topic, duration, objective, language, bloom });
+    const prompt = buildPrompt({ subject, grade, topic, duration, objective, language, bloom, outcome });
 
     try {
-        const response = await fetch(
-            "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-            {
-                method: "POST",
-                headers: {
-          "Authorization": `Bearer ${API_KEY}`,                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    model: MODEL,
-                    messages: [{ role: "user", content: prompt }],
-                    max_tokens: 4000,
-                    temperature: 0.9,
-                }),
-            }
-        );
-
-        if (!response.ok) {
-            const errText = await response.text();
-            console.error("Gemini error:", response.status, errText);
-            return res.status(500).json({
-                error: `AI service error (${response.status}). Check server logs.`,
-            });
-        }
-
-        const data = await response.json();
-        const choice = data.choices?.[0];
-        const lessonPlan = choice?.message?.content;
-
-        if (!lessonPlan) {
-            console.error("Empty AI response. finish_reason:", choice?.finish_reason);
-            return res.status(500).json({
-                error: `AI returned an empty answer (reason: ${choice?.finish_reason || "unknown"}). Please try again.`,
-            });
-        }
-
-        res.json({ lessonPlan });
+        res.json({ lessonPlan: await askGemini(prompt, 0.9) });
     } catch (err) {
-        console.error("Server error:", err);
-        res.status(500).json({ error: "Something went wrong." });
+        console.error(err);
+        res.status(500).json({ error: "AI is busy. Please try again." });
     }
 });
 
@@ -105,59 +71,42 @@ app.post("/api/quiz", async (req, res) => {
     ${lessonPlan}`;
 
     try {
-        const response = await fetch(
-            "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-            {
-                method: "POST",
-                headers: {
-                    "Authorization": `Bearer ${API_KEY}`,
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    model: MODEL,
-                    messages: [{ role: "user", content: prompt }],
-                    max_tokens: 4000,
-                }),
-            }
-        );
-
-        if (!response.ok) {
-            console.error("Gemini error:", response.status, await response.text());
-            return res.status(500).json({ error: `AI service error (${response.status})` });
-        }
-
-        const data = await response.json();
-        const quiz = data.choices?.[0]?.message?.content;
-        if (!quiz) {
-            return res.status(500).json({ error: "Empty answer. Please try again." });
-        }
-        res.json({ quiz });
+        res.json({ quiz: await askGemini(prompt) });
     } catch (err) {
-        console.error("Server error:", err);
-        res.status(500).json({ error: "Something went wrong." });
+        console.error(err);
+        res.status(500).json({ error: "AI is busy. Please try again." });
     }
 });
-async function askGemini(prompt) {
-    for (let attempt = 1; attempt <= 3; attempt++) {
-        const response = await fetch(
-            "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-            {
-                method: "POST",
-                headers: { "Authorization": `Bearer ${API_KEY}`, "Content-Type": "application/json" },
-                body: JSON.stringify({ model: MODEL, messages: [{ role: "user", content: prompt }], max_tokens: 4000 }),
+const MODELS = [...new Set([MODEL, "gemini-3.5-flash-lite", "gemini-3.8-flash"])];
+
+async function askGemini(prompt, temperature = 0.7) {
+    for (const model of MODELS) {
+        for (let attempt = 1; attempt <= 2; attempt++) {
+            try {
+                const response = await fetch(
+                    "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+                    {
+                        method: "POST",
+                        headers: { "Authorization": `Bearer ${API_KEY}`, "Content-Type": "application/json" },
+                        body: JSON.stringify({ model, messages: [{ role: "user", content: prompt }], max_tokens: 4000, temperature }),
+                                             signal: AbortSignal.timeout(40000),
+                    }
+                );
+                if (response.ok) {
+                    const data = await response.json();
+                    const text = data.choices?.[0]?.message?.content;
+                    if (text) return text;
+                } else {
+                    console.error(model, response.status, await response.text());
+                    if (response.status < 500) break; // try the next model
+                }
+            } catch (err) {
+                console.error(model, err.message);
             }
-        );
-        if (response.ok) {
-            const data = await response.json();
-            const text = data.choices?.[0]?.message?.content;
-            if (text) return text;
-        } else {
-            console.error("Gemini error:", response.status, await response.text());
-            if (response.status < 500 && response.status !== 429) break;
+            if (attempt < 2) await new Promise((r) => setTimeout(r, 2000));
         }
-        if (attempt < 3) await new Promise(r => setTimeout(r, attempt * 2000));
     }
-    throw new Error("AI request failed");
+    throw new Error("All models failed");
 }
 
 app.post("/api/worksheet", async (req, res) => {

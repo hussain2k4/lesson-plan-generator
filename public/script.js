@@ -16,6 +16,7 @@ form.addEventListener("submit", async (e) => {
                       objective: document.getElementById("objective").value.trim(),
                       language: document.getElementById("language").value,
                       bloom:[...document.querySelectorAll('input[name="bloom"]:checked')].map(c => c.value),
+                      outcome: document.getElementById("outcome").value.trim(),
     };
 
     generateBtn.disabled = true;

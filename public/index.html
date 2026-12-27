@@ -1,18 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
+<link rel="stylesheet" href="nctb.css">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lesson Plan Generator</title>
+  <title>Smart Lesson Planner</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="container">
-  <p><a href="dashboard.html">My Dashboard</a></p>
-    <h1>Lesson Plan Generator</h1>
-    <p class="subtitle">Create a structured lesson plan in seconds</p>
+<nav class="navbar">
+  <a class="brand" href="/"><img src="logo.png" alt="Smart Lesson Planner"></a>
+  <a class="nav-btn" href="dashboard.html">My Dashboard</a>
+</nav>
+<div class="modes">
+  <a class="nav-btn primary" href="/">Quick Generate</a>
+  <a class="nav-btn" href="nctb.html">🇧🇩 NCTB Based</a>
+</div>
+    <h1>Smart Lesson Planner</h1>
+    <p class="subtitle">Create a structured lesson plan, quiz and worksheet in Bangla and English</p>
 
-    <form id="lessonForm">
+    <form id="lessonForm" autocomplete="off">
       <label for="subject">Subject</label>
       <input type="text" id="subject" placeholder="e.g. Science" required>
 
@@ -32,7 +40,14 @@
       </select>
 
       <label for="objective">Learning Objective (optional)</label>
-      <textarea id="objective" rows="3" placeholder="What should students learn?"></textarea>
+      <textarea id="objective" rows="3" placeholder="What should students learn?">
+      </textarea>
+      <div class="nctb">
+  <span class="nctb-tag">🇧🇩 NCTB Curriculum Focus</span>
+  <label for="outcome">NCTB Learning Outcome (optional)</label>
+  <textarea id="outcome" rows="3" placeholder="NCTB বই বা Teacher Guide থেকে শিখনফল লিখুন"></textarea>
+  <p class="nctb-help">শিখনফল দিলে lesson plan-এর শেষে দেখানো হবে কোন কার্যক্রম ও প্রশ্ন সেটি পূরণ করছে।</p>
+</div>
       <label>Bloom's Taxonomy (optional)</label>
     <div class="bloom">
       <label><input type="checkbox" name="bloom" value="Remember"> Remember</label>
@@ -47,7 +62,7 @@
 
     <section id="result" class="hidden">
       <h2>Your Lesson Plan</h2>
-      <p class="hint">✏️ You can click inside the text below and edit anything before downloading.</p>
+      <p class="hint">📝 You can click inside the text below and edit anything before downloading.</p>
       <div id="output" contenteditable="true" spellcheck="true"></div>
                   <div class="actions">
         <button id="quizBtn" type="button">Create Quiz</button>
@@ -69,6 +84,8 @@
   </main>
 
   <script src="script.js"></script>
+  <script src="prefill.js"></script>
+  <script src="draft.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabaseClient.js"></script>
 <script src="save.js"></script>

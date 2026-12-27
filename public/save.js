@@ -2,7 +2,8 @@ document.getElementById("saveBtn").addEventListener("click", async () => {
     const { data: { session } } = await db.auth.getSession();
     if (!session) {
         alert("Please login first.");
-        window.open("login.html", "_blank"); // keeps this lesson open
+        sessionStorage.setItem("keepDraft", "1");
+        location.href = "login.html";
         return;
     }
     const text = output.innerText.trim();
@@ -17,11 +18,11 @@ document.getElementById("saveBtn").addEventListener("click", async () => {
     };
     const { error } = await db.from("lesson_plans").insert({
         topic: val("topic"),
-                                                           subject: val("subject"),
-                                                           grade: val("grade"),
-                                                           lesson_plan: text,
-                                                           quiz: extra(quizOutput),
-                                                           worksheet: extra(worksheetOutput),
+        subject: val("subject"),
+        grade: val("grade"),
+        lesson_plan: text,
+        quiz: extra(quizOutput),
+        worksheet: extra(worksheetOutput),
     });
     alert(error ? error.message : "Saved!");
 });

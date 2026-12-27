@@ -12,7 +12,7 @@ $("toLogin").onclick = (e) => { e.preventDefault(); show(false); };
 
 function finish(error) {
     if (error) $("message").textContent = error.message;
-    else window.location.href = "dashboard.html"; // later: dashboard.html
+    else window.location.href = sessionStorage.getItem("keepDraft") ? "/" : "dashboard.html"
 }
 
 $("loginForm").addEventListener("submit", async (e) => {
@@ -36,4 +36,12 @@ $("registerForm").addEventListener("submit", async (e) => {
         options: { data: { name: $("name").value.trim() } },
     });
     finish(error);
+});
+window.addEventListener("pageshow", () => {
+    $("loginForm").reset();
+    $("registerForm").reset();
+});
+window.addEventListener("pageshow", () => {
+    $("loginForm").reset();
+    $("registerForm").reset();
 });

@@ -8,12 +8,20 @@
 </head>
 <body>
   <main class="container">
-    <h1>Teacher Dashboard</h1>
-    <p class="subtitle" id="welcome"></p>
-    <p><a href="/">+ New Lesson Plan</a></p>
-    <div id="list">Loading...</div>
-    <div class="actions"><button id="logoutBtn">Logout</button></div>
-  </main>
+  <nav class="navbar">
+    <span class="brand">📘 SLP</span>
+    <button id="logoutBtn" type="button">Logout</button>
+  </nav>
+  <div class="dash-head">
+    <div>
+      <h1>Teacher Dashboard</h1>
+      <p class="subtitle" id="welcome"></p>
+    </div>
+    <a class="nav-btn primary" href="/?new=1">+ New Lesson Plan</a>
+  </div>
+  <h2 class="section-title">Saved Lessons</h2>
+  <div id="list">Loading...</div>
+</main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabaseClient.js"></script>
   <script src="dashboard.js"></script>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCTB Based | Smart Lesson Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <nav class="navbar">
+      <a class="brand" href="/"><img src="logo.png" alt="Smart Lesson Planner"></a>
+      <a class="nav-btn" href="dashboard.html">My Dashboard</a>
+    </nav>
+    <div class="modes">
+      <a class="nav-btn" href="/">Quick Generate</a>
+      <a class="nav-btn primary" href="nctb.html">NCTB Based</a>
+    </div>
+    <h1>NCTB Based Lesson</h1>
+    <p class="subtitle">Class, বই ও অধ্যায় বেছে শিখনফল নির্বাচন করুন</p>
+
+    <label for="cls">Class</label>
+    <select id="cls"></select>
+    <label for="book">Book</label>
+    <select id="book" disabled></select>
+    <label for="chapter">Chapter</label>
+    <select id="chapter" disabled></select>
+
+    <div class="nctb">
+      <span class="nctb-tag">Learning Outcomes</span>
+      <div id="outcomes"><p class="nctb-help">আগে অধ্যায় বেছে নিন।</p></div>
+    </div>
+
+    <div class="actions"><button id="nextBtn" type="button" disabled>Continue</button></div>
+  </main>
+  <script src="nctb-data.js"></script>
+  <script src="nctb.js"></script>
+</body>
+</html>
