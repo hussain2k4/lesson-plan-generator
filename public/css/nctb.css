@@ -49,3 +49,40 @@ border-color: #15803d;
 
 input.need, select.need { border: 2px solid #f59e0b !important; background: #fffbeb; }
 @media print { .modes { display: none; } }
+#stage .outcome-item {
+display: flex;
+align-items: center;
+gap: 14px;
+padding: 14px 16px;
+text-align: left;
+line-height: 1.6;
+transition: border-color .2s, background .2s;
+}
+
+#stage .outcome-item input[type="checkbox"] {
+flex: 0 0 20px;
+width: 20px;
+height: 20px;
+margin: 0;
+padding: 0;
+accent-color: #15803d;
+cursor: pointer;
+}
+
+#stage .outcome-item span { flex: 1; }
+
+#stage .outcome-item:hover {
+border-color: #15803d;
+background: #f8fafc;
+}
+
+#stage .outcome-item:has(input:checked) {
+border-color: #15803d;
+background: #f0fdf4;
+}
+
+#stage .continue {
+display: block;
+margin: 20px 0 0 auto;
+padding: 12px 28px;
+}
